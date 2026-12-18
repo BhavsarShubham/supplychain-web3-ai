@@ -1,0 +1,68 @@
+SUPPLY_CHAIN_ABI = [
+    {
+        "type": "event",
+        "name": "ProductCreated",
+        "inputs": [
+            {"name": "productId", "type": "uint256", "indexed": True},
+            {"name": "skuIndexed", "type": "string", "indexed": True},
+            {"name": "sku", "type": "string", "indexed": False},
+            {"name": "name", "type": "string", "indexed": False},
+            {"name": "batchNumber", "type": "string", "indexed": False},
+            {"name": "manufacturer", "type": "address", "indexed": True},
+            {"name": "timestamp", "type": "uint64", "indexed": False},
+        ],
+    },
+    {
+        "type": "event",
+        "name": "CustodyTransferred",
+        "inputs": [
+            {"name": "productId", "type": "uint256", "indexed": True},
+            {"name": "from", "type": "address", "indexed": True},
+            {"name": "to", "type": "address", "indexed": True},
+            {"name": "location", "type": "string", "indexed": False},
+            {"name": "note", "type": "string", "indexed": False},
+            {"name": "timestamp", "type": "uint64", "indexed": False},
+        ],
+    },
+    {
+        "type": "event",
+        "name": "StatusUpdated",
+        "inputs": [
+            {"name": "productId", "type": "uint256", "indexed": True},
+            {"name": "oldStatus", "type": "uint8", "indexed": True},
+            {"name": "newStatus", "type": "uint8", "indexed": True},
+            {"name": "updatedBy", "type": "address", "indexed": False},
+            {"name": "location", "type": "string", "indexed": False},
+            {"name": "note", "type": "string", "indexed": False},
+            {"name": "timestamp", "type": "uint64", "indexed": False},
+        ],
+    },
+    {
+        "type": "function",
+        "name": "verifyAuthenticity",
+        "stateMutability": "view",
+        "inputs": [{"name": "productId", "type": "uint256"}],
+        "outputs": [
+            {"name": "isAuthentic", "type": "bool"},
+            {
+                "name": "product",
+                "type": "tuple",
+                "components": [
+                    {"name": "id", "type": "uint256"},
+                    {"name": "sku", "type": "string"},
+                    {"name": "name", "type": "string"},
+                    {"name": "batchNumber", "type": "string"},
+                    {"name": "manufacturer", "type": "address"},
+                    {"name": "createdAt", "type": "uint64"},
+                    {"name": "status", "type": "uint8"},
+                    {"name": "currentOwner", "type": "address"},
+                    {"name": "updatedAt", "type": "uint64"},
+                    {"name": "exists", "type": "bool"},
+                    {"name": "metadataURI", "type": "string"},
+                ],
+            },
+            {"name": "statusHistoryCount", "type": "uint256"},
+            {"name": "ownershipHistoryCount", "type": "uint256"},
+        ],
+    },
+]

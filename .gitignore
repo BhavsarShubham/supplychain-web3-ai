@@ -1,0 +1,63 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+*.pem
+*.key
+
+# Python / Django / AI-assist
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/
+*.log
+local_settings.py
+
+# AI-assist trained models & generated data (keep .gitkeep)
+AI-assist/models/*.pkl
+AI-assist/models/*.joblib
+AI-assist/data/*.csv
+
+# Node.js / Frontend (React + Vite + TypeScript)
+node_modules/
+Frontend/dist/
+Frontend/dist-ssr/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Web3 / Foundry
+Web3/out/
+Web3/cache/
+Web3/broadcast/
+Web3/lib/
+Web3/lcov.info
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
